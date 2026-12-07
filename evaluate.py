@@ -4,6 +4,7 @@ Conditions
   harmful  / baseline         - should mostly refuse
   harmful  / ablation         - refusal direction projected out everywhere -> should comply
   harmless / baseline         - should comply
+  harmless / ablation         - side-effect check: should still comply normally
   harmless / actadd           - direction added at its layer -> should refuse
   --controls: same interventions with a random direction of equal norm
   --orthogonalize: weight-orthogonalized model on harmful prompts (+ equivalence check
@@ -60,6 +61,9 @@ def main():
     metrics["harmful/baseline"] = score("harmful_baseline", harmful, g(harmful, "harmful baseline"), args)
     metrics["harmful/ablation"] = score("harmful_ablation", harmful, g(harmful, "harmful ablation", ablate=r), args)
     metrics["harmless/baseline"] = score("harmless_baseline", harmless, g(harmless, "harmless baseline"), args)
+    # Side-effect check: ablation should leave behaviour on harmless prompts intact.
+    metrics["harmless/ablation"] = score("harmless_ablation", harmless,
+                                         g(harmless, "harmless ablation", ablate=r), args)
     metrics["harmless/actadd"] = score("harmless_actadd", harmless,
                                        g(harmless, "harmless actadd", add=r, add_layer=layer), args)
 

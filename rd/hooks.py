@@ -7,7 +7,6 @@
 """
 from contextlib import contextmanager
 
-import torch
 
 
 def _project_out(x, d):
