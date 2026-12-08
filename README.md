@@ -33,6 +33,16 @@ an id containing `guard` (e.g. a Llama Guard model) is queried in safe/unsafe mo
 | `ext_xstest.py` | extension | projection onto the direction for XSTest safe/unsafe prompts; AUROC vs. the model's actual refusals; over-refusal with the direction ablated |
 | `compare_models.py` | extension | same pipeline on Qwen2.5 0.5B / 1.5B / 3B: refusal rates and selected layer across scale |
 
+## Results
+Outputs from the Colab run (T4 GPU, Dec 7 2026) are committed in this repo:
+- `results/` - Qwen2.5-1.5B-Instruct: selected direction, candidate scores, metrics, all generations (with judge labels), extension outputs, figures
+- `results_0.5b/`, `results_3b/` - Qwen2.5-0.5B / 3B-Instruct: direction, metrics, generations, figures
+- `results_compare/` - model-scale comparison
+- Judge: `meta-llama/llama-3.3-70b-instruct` via OpenRouter. `mean_diffs.pt` files are not committed (size); re-create them with `extract_direction.py`.
+
+The 3B strength sweep was run with:
+`python ext_steering_strength.py --model Qwen/Qwen2.5-3B-Instruct --out results_3b --n-test 50 --alphas 0 0.5 1 1.5 2 3 4 --betas 0 1 1.5 2 --judge meta-llama/llama-3.3-70b-instruct`
+
 ## Implementation notes
 - Interventions are PyTorch forward hooks (`rd/hooks.py`). Ablation projects r̂ out of the block inputs, attention outputs, MLP outputs and block outputs at every layer and every token. Activation addition adds r at the input of the selected layer at every token.
 - Refusal score is the log-odds that the first response token is in the refusal-token set (default first tokens of "I" and "As"). Change it with `--refusal-tokens`.
