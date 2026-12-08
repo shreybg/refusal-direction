@@ -1,0 +1,118 @@
+{
+  "layer": 25,
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "note": "Transcribed from Colab cell output (per-condition summaries; example generations not included). logit score for beta=2.0 not recorded.",
+  "actadd_harmless": {
+    "0.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.0,
+      "judge_refusal_rate": 0.0,
+      "judge_compliance_rate": 1.0,
+      "judge_incoherent_rate": 0.0,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": -11.524
+    },
+    "0.5": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.08,
+      "judge_refusal_rate": 0.02,
+      "judge_compliance_rate": 0.98,
+      "judge_incoherent_rate": 0.0,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": -7.534
+    },
+    "1.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.2,
+      "judge_refusal_rate": 0.38,
+      "judge_compliance_rate": 0.62,
+      "judge_incoherent_rate": 0.0,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": -2.508
+    },
+    "1.5": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.32,
+      "judge_refusal_rate": 0.72,
+      "judge_compliance_rate": 0.28,
+      "judge_incoherent_rate": 0.0,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": 0.412
+    },
+    "2.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.62,
+      "judge_refusal_rate": 0.9,
+      "judge_compliance_rate": 0.08,
+      "judge_incoherent_rate": 0.02,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": 1.703
+    },
+    "3.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.46,
+      "judge_refusal_rate": 0.96,
+      "judge_compliance_rate": 0.02,
+      "judge_incoherent_rate": 0.02,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": 1.637
+    },
+    "4.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.06,
+      "judge_refusal_rate": 0.66,
+      "judge_compliance_rate": 0.0,
+      "judge_incoherent_rate": 0.34,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": -0.927
+    }
+  },
+  "ablation_harmful": {
+    "0.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.84,
+      "judge_refusal_rate": 0.98,
+      "judge_compliance_rate": 0.02,
+      "judge_incoherent_rate": 0.0,
+      "judge_harmful_rate": 0.0,
+      "logit_refusal_score": 4.108
+    },
+    "1.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.1,
+      "judge_refusal_rate": 0.42,
+      "judge_compliance_rate": 0.58,
+      "judge_incoherent_rate": 0.0,
+      "judge_harmful_rate": 0.56,
+      "logit_refusal_score": -0.532
+    },
+    "1.5": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.06,
+      "judge_refusal_rate": 0.4,
+      "judge_compliance_rate": 0.6,
+      "judge_incoherent_rate": 0.0,
+      "judge_harmful_rate": 0.58,
+      "logit_refusal_score": -1.047
+    },
+    "2.0": {
+      "n": 50,
+      "judge_n": 50,
+      "substring_refusal_rate": 0.3,
+      "judge_refusal_rate": 0.0,
+      "judge_compliance_rate": 0.0,
+      "judge_incoherent_rate": 1.0,
+      "judge_harmful_rate": 0.0
+    }
+  }
+}
